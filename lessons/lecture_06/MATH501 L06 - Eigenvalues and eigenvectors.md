@@ -375,7 +375,7 @@ If $\lambda$ is an eigenvalue of $A$ with eigenvector $v$, then $\lambda^k$ is a
 > $A^3=PD^3P^{-1}=\begin{pmatrix}22&-21\\-42&43\end{pmatrix}$. Eigenvalues of $A^3$: $1$ and $64$.
 
 ## Links
-- Course index, quizzes and labs: [[MATH501 Home]]
+- Course index, quizzes and labs: [[README|MATH501 Home]]
 - Previous: [[MATH501 L05 - Matrices and determinants]]. Next: [[MATH501 L07 - Linear systems of ODEs]]
 - Full step-by-step notes (PDF): [MATH501_Lecture_06_Eigenvalues_Eigenvectors.pdf](file:///home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_06/MATH501_Lecture_06_Eigenvalues_Eigenvectors.pdf) `/home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_06/MATH501_Lecture_06_Eigenvalues_Eigenvectors.pdf`
 - Original chapter notes (PDF): [Math501 Chapter 6.pdf](file:///home/umaysamli/Desktop/university/ms/semester_2/math_501/lectures/lecture_06/Math501%20Chapter%206.pdf) `/home/umaysamli/Desktop/university/ms/semester_2/math_501/lectures/lecture_06/Math501 Chapter 6.pdf`

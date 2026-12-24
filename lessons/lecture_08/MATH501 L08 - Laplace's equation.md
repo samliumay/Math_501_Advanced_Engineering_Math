@@ -740,7 +740,7 @@ General rule: a zero condition at the near end $x=0$ gives $\sinh(ax)$. A zero c
 > $c_n=\dfrac{2}{3\sinh(5n\pi/3)}\cdot\dfrac{9(-1)^{n+1}}{n\pi}=\dfrac{6(-1)^{n+1}}{n\pi\sinh(5n\pi/3)}$.
 
 ## Links
-- Course index, quizzes and labs: [[MATH501 Home]]
+- Course index, quizzes and labs: [[README|MATH501 Home]]
 - Previous: [[MATH501 L07 - Linear systems of ODEs]]
 - Related: the characteristic equation and the three root cases are in [[MATH501 L02 - Higher order linear ODEs]]
 - Quiz: [[MATH501 L08 - Laplace's equation - quiz]]

@@ -512,7 +512,7 @@ Steps: (1) solve the homogeneous system and build $\Phi$, (2) compute $\Phi^{-1}
 > Right side: $\begin{pmatrix}2+2t+1-t-1\\3+3t+4-4t-7\end{pmatrix}e^t=\begin{pmatrix}2+t\\-t\end{pmatrix}e^t$. Equal.
 
 ## Links
-- Course index, quizzes and labs: [[MATH501 Home]]
+- Course index, quizzes and labs: [[README|MATH501 Home]]
 - Previous: [[MATH501 L06 - Eigenvalues and eigenvectors]]. Next: [[MATH501 L08 - Laplace's equation]]
 - Related: systems solved with the Laplace transform are in [[MATH501 L03 - The Laplace transform]]
 - Full step-by-step notes (PDF): [MATH501_Lecture_07_Linear_Systems.pdf](file:///home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_07/MATH501_Lecture_07_Linear_Systems.pdf) `/home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_07/MATH501_Lecture_07_Linear_Systems.pdf`

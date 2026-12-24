@@ -529,7 +529,7 @@ $$y_2=y_1\ln x+\frac2x-\frac34+\frac{11}{108}x-\frac{25}{3456}x^2+\frac{137}{432
 > $r=-1$: $a_1^*=-\tfrac12$, $a_2^*=0$, and $n=3$ reads $0=0$, so no logarithm is needed: $y_2=\dfrac1x-\dfrac12$.
 
 ## Links
-- Course index, quizzes and labs: [[MATH501 Home]]
+- Course index, quizzes and labs: [[README|MATH501 Home]]
 - Previous: [[MATH501 L03 - The Laplace transform]]. Next: [[MATH501 L05 - Matrices and determinants]]
 - Full step-by-step notes (PDF): [MATH501_Lecture_04_Series_Solutions.pdf](file:///home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_04/MATH501_Lecture_04_Series_Solutions.pdf) `/home/umaysamli/Desktop/university/ms/semester_2/math_501/lecture_notes/lecture_04/MATH501_Lecture_04_Series_Solutions.pdf`
 - Original chapter notes (PDF): [Math501 Chapter 4.pdf](file:///home/umaysamli/Desktop/university/ms/semester_2/math_501/lectures/lecture_04/Math501%20Chapter%204.pdf) `/home/umaysamli/Desktop/university/ms/semester_2/math_501/lectures/lecture_04/Math501 Chapter 4.pdf`
