@@ -243,8 +243,16 @@ For $2xy''+(1+x)y'+y=0$ about 0: find the indicial roots, then the Frobenius sol
 - D) $y_1=\sqrt x\cos\sqrt x$
 
 > [!success]- Answer
-> **B.** Lowest power: $r(2r-1)a_0=0$, so $r_1=\tfrac12$, $r_2=0$. Recurrence: $a_n=-\dfrac{a_{n-1}}{2n+2r-1}$.
-> With $r=\tfrac12$: $a_n=-\dfrac{a_{n-1}}{2n}$, so $a_n=\dfrac{(-1)^n}{2^nn!}$: $1-\frac x2+\frac{x^2}{8}-\frac{x^3}{48}+\cdots=e^{-x/2}$.
+> **B.** Substitute $y=\sum_{n\ge0}a_nx^{n+r}$ into $2xy''+(1+x)y'+y=0$:
+> $$\sum_{n\ge0}2(n+r)(n+r-1)a_nx^{n+r-1}+\sum_{n\ge0}(n+r)a_nx^{n+r-1}+\sum_{n\ge0}(n+r+1)a_nx^{n+r}=0.$$
+> Combine the first two sums: $(n+r)\bigl(2(n+r-1)+1\bigr)=(n+r)(2n+2r-1)$.
+> - **Indicial equation** (coefficient of $x^{r-1}$, $n=0$): $r(2r-1)a_0=0$ ($a_0\neq0$), so $r_1=\tfrac12$ and $r_2=0$.
+> - **Recurrence:** Shift the third sum ($n\to n-1$) to align $x^{n+r-1}$ for $n\ge1$:
+>   $$(n+r)(2n+2r-1)a_n+(n+r)a_{n-1}=0\implies a_n=-\frac{a_{n-1}}{2n+2r-1}$$
+>   (cancelling $n+r\neq0$).
+> - **Larger root $r_1=\tfrac12$:** $2n+2(\tfrac12)-1=2n$, so $a_n=-\dfrac{a_{n-1}}{2n}$.
+> - Unrolling with $a_0=1$: $a_1=-\tfrac12$, $a_2=\tfrac{1}{2\cdot4}=\tfrac{1}{2^2\cdot2!}$, $a_3=-\tfrac{1}{2\cdot4\cdot6}=-\tfrac{1}{2^3\cdot3!}$, and in general $a_n=\dfrac{(-1)^n}{2^nn!}$.
+> - Hence $y_1(x)=x^{1/2}\sum_{n\ge0}\dfrac{(-x/2)^n}{n!}=\sqrt x\,e^{-x/2}$.
 > - A: The minus sign of the recurrence is lost: $a_n=+\dfrac{a_{n-1}}{2n}$.
 > - C: The factorial of the pattern is dropped: $a_n=\dfrac{(-1)^n}{2^n}$ gives $\dfrac{1}{1+x/2}$.
 > - D: The product $2\cdot4\cdots(2n)=2^nn!$ taken as $(2n)!$: $a_n=\dfrac{(-1)^n}{(2n)!}$ gives $\sum\dfrac{(-1)^nx^n}{(2n)!}=\cos\sqrt x$.

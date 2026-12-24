@@ -177,9 +177,15 @@ Solve the IVP $y'''-3y'+2y=0$, $y(0)=2$, $y'(0)=0$, $y''(0)=7$.
 - D) $y=e^x+xe^x+e^{-2x}$
 
 > [!success]- Answer
-> **D.** $\lambda=1$ is a root, and $\lambda^3-3\lambda+2=(\lambda-1)^2(\lambda+2)$. So $y=c_1e^x+c_2xe^x+c_3e^{-2x}$.
-> At $x=0$: $c_1+c_3=2$, $c_1+c_2-2c_3=0$, $c_1+2c_2+4c_3=7$.
-> Then $c_3=1$, $c_2=1$, $c_1=1$.
+> **D.** Test $\lambda=1$: $1-3+2=0$. Factoring gives $\lambda^3-3\lambda+2=(\lambda-1)(\lambda^2+\lambda-2)=(\lambda-1)^2(\lambda+2)=0$, so $\lambda=1$ (double) and $\lambda=-2$.
+> Hence $y=c_1e^x+c_2xe^x+c_3e^{-2x}$, with derivatives
+> $$y'=c_1e^x+c_2(1+x)e^x-2c_3e^{-2x},\qquad y''=c_1e^x+c_2(2+x)e^x+4c_3e^{-2x}.$$
+> Imposing the initial conditions at $x=0$:
+> 1. $y(0)=c_1+c_3=2$,
+> 2. $y'(0)=c_1+c_2-2c_3=0$,
+> 3. $y''(0)=c_1+2c_2+4c_3=7$.
+> Subtract (1) from (2): $c_2-3c_3=-2\implies c_2=3c_3-2$. Subtract (1) from (3): $2c_2+3c_3=5$.
+> Substitute $c_2$: $2(3c_3-2)+3c_3=5\implies 9c_3=9\implies c_3=1$, then $c_2=3(1)-2=1$ and $c_1=2-1=1$, giving $y=e^x+xe^x+e^{-2x}$.
 > - A: Root signs flipped: $(\lambda+1)^2(\lambda-2)$, the roots of $\lambda^3-3\lambda-2$. This does not solve the ODE.
 > - B: $(xe^x)''$ is taken as $e^x+xe^x$ instead of $2e^x+xe^x$. Then the third condition reads $c_1+c_2+4c_3=7$ and $y''(0)$ is really $\tfrac{17}2$.
 > - C: The minus sign from $(e^{-2x})'$ is lost: $c_1+c_2+2c_3=0$. Then $y'(0)=-36$.
@@ -298,9 +304,13 @@ Solve the IVP $y''+2y'+5y=5x^2-x+10$, $y(0)=3$, $y'(0)=2$.
 - D) $y=e^{-x}(\cos2x+\tfrac32\sin2x)+x^2-x+2$
 
 > [!success]- Answer
-> **C.** Roots $-1\pm2i$: $y_h=e^{-x}(c_1\cos2x+c_2\sin2x)$. $y_p=Ax^2+Bx+C$ gives $A=1$, $B=-1$, $C=2$.
-> $y(0)=c_1+2=3$, $c_1=1$.
-> $y'(0)=-c_1+2c_2-1=2$, $c_2=2$.
+> **C.** Characteristic equation: $\lambda^2+2\lambda+5=0\implies \lambda=-1\pm2i$, so $y_h=e^{-x}(c_1\cos2x+c_2\sin2x)$.
+> Try a quadratic particular solution $y_p=Ax^2+Bx+C$, so $y_p'=2Ax+B$ and $y_p''=2A$.
+> Substitute into $y''+2y'+5y$:
+> $$2A+2(2Ax+B)+5(Ax^2+Bx+C)=5Ax^2+(4A+5B)x+(2A+2B+5C)=5x^2-x+10.$$
+> Equating powers of $x$: $5A=5\implies A=1$; $4(1)+5B=-1\implies B=-1$; $2(1)+2(-1)+5C=10\implies C=2$. Thus $y_p=x^2-x+2$.
+> General solution $y=e^{-x}(c_1\cos2x+c_2\sin2x)+x^2-x+2$, with $y'=e^{-x}\bigl((-c_1+2c_2)\cos2x+(-2c_1-c_2)\sin2x\bigr)+2x-1$.
+> Impose the IVP on the full solution: $y(0)=c_1+2=3\implies c_1=1$, and $y'(0)=-c_1+2c_2-1=2\implies -2+2c_2=2\implies c_2=2$.
 > - A: $\alpha$ and $\beta$ swapped: $e^{-2x}$ and $\cos x$. This $y_h$ does not solve the homogeneous ODE.
 > - B: The conditions are applied to $y_h$ alone: $c_1=3$, $-c_1+2c_2=2$. Then $y(0)=5$.
 > - D: $y_p'(0)=-1$ is left out of $y'(0)$: $-c_1+2c_2=2$. Then $y'(0)=1$.
@@ -315,9 +325,14 @@ Solve the IVP $y''+4y=8\cos2x$, $y(0)=1$, $y'(0)=0$.
 - D) $y=2x\sin2x$
 
 > [!success]- Answer
-> **C.** $y_h=c_1\cos2x+c_2\sin2x$. $\cos2x$ is in $y_h$, so $y_p=x(A\cos2x+B\sin2x)$.
-> $y_p''+4y_p=-4A\sin2x+4B\cos2x=8\cos2x$: $A=0$, $B=2$.
-> $y(0)=c_1=1$. $y'(0)=2c_2=0$, so $c_2=0$.
+> **C.** Characteristic roots $\lambda=\pm2i$ give $y_h=c_1\cos2x+c_2\sin2x$. Since $\cos2x$ already lies in $y_h$, apply the modification rule: $y_p=x(A\cos2x+B\sin2x)$.
+> Differentiate twice using the product rule:
+> $$y_p'=(A\cos2x+B\sin2x)+x(-2A\sin2x+2B\cos2x),$$
+> $$y_p''=2(-2A\sin2x+2B\cos2x)+x(-4A\cos2x-4B\sin2x)=-4A\sin2x+4B\cos2x-4y_p.$$
+> Substituting into the ODE cancels the $x$-terms: $y_p''+4y_p=-4A\sin2x+4B\cos2x=8\cos2x$.
+> Matching $\sin2x$ and $\cos2x$ gives $-4A=0\implies A=0$ and $4B=8\implies B=2$, so $y_p=2x\sin2x$.
+> Full solution: $y=c_1\cos2x+c_2\sin2x+2x\sin2x$, with $y'=-2c_1\sin2x+2c_2\cos2x+2\sin2x+4x\cos2x$.
+> Impose $y(0)=c_1=1$ and $y'(0)=2c_2=0\implies c_2=0$, yielding $y=\cos2x+2x\sin2x$.
 > - A: One of the two equal groups $(-2A\sin2x+2B\cos2x)$ in $y_p''$ is lost: $2B=8$. Then $y''+4y=16\cos2x$.
 > - B: The $\sin$ and $\cos$ rows are swapped: $-4A=8$, $4B=0$. Then $y''+4y$ has a $\sin2x$ term.
 > - D: $y_h$ is forgotten: $y=y_p$ only. It solves the ODE, but $y(0)=0$.
@@ -349,8 +364,12 @@ Which function is a particular solution of $y''+3y'+2y=10\sin x+12e^x$?
 - D) $y_p=\tfrac{15}4\cos x-\tfrac54\sin x+2e^x$
 
 > [!success]- Answer
-> **A.** $A\cos x+B\sin x$: $(A+3B)\cos x+(B-3A)\sin x=10\sin x$, so $A=-3$, $B=1$.
-> $Ke^x$: $(1+3+2)K=12$, $K=2$.
+> **A.** Characteristic equation $\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)=0$ has roots $-1,-2$, so neither $\sin x$ nor $e^x$ overlaps with $y_h$. Split $y_p=y_{p_1}+y_{p_2}$ by superposition:
+> - **Trig part ($10\sin x$):** Try $y_{p_1}=A\cos x+B\sin x$, so $y_{p_1}'=-A\sin x+B\cos x$ and $y_{p_1}''=-A\cos x-B\sin x$.
+>   Substitute into $y''+3y'+2y$: $(-A+3B+2A)\cos x+(-B-3A+2B)\sin x=(A+3B)\cos x+(-3A+B)\sin x=10\sin x$.
+>   From $A+3B=0$ we get $A=-3B$; substituting into $-3A+B=10$ gives $9B+B=10B=10\implies B=1$, so $A=-3$ and $y_{p_1}=-3\cos x+\sin x$.
+> - **Exponential part ($12e^x$):** Try $y_{p_2}=Ke^x$, giving $(1+3+2)Ke^x=6Ke^x=12e^x\implies K=2$, so $y_{p_2}=2e^x$.
+> - Combining gives $y_p=-3\cos x+\sin x+2e^x$.
 > - B: $A$ and $B$ swapped: $A=-3$ is put on $\sin x$. This does not give $10\sin x$.
 > - C: $(\cos x)'$ taken as $+\sin x$, and $y''$ found from this wrong $y'=A\sin x+B\cos x$: $y''=A\cos x-B\sin x$. Then $3A+3B=0$, $3A+B=10$. This does not give $10\sin x$.
 > - D: Only in $3y'$ the sign of $-3A\sin x$ is lost ($y''$ is right): $A+3B=0$, $B+3A=10$. This does not give $10\sin x$.
@@ -365,9 +384,17 @@ For $y''+2y'=2x^3+\cos4x+1$, $y_{p_1}$ is the polynomial part of $y_p$, for the 
 - D) $\tfrac14x^4-\tfrac12x^3+\tfrac34x^2-\tfrac14x$
 
 > [!success]- Answer
-> **D.** $\lambda=0,-2$. A constant is in $y_h$, so $y_{p_1}=Ax^4+Bx^3+Cx^2+Dx$.
-> $y''+2y'=8Ax^3+(12A+6B)x^2+(6B+4C)x+(2C+2D)=2x^3+1$.
-> $A=\tfrac14$, $B=-\tfrac12$, $C=\tfrac34$, $D=-\tfrac14$.
+> **D.** Characteristic equation $\lambda^2+2\lambda=\lambda(\lambda+2)=0$ gives $\lambda=0,-2$, so $y_h=c_1+c_2e^{-2x}$.
+> Because a constant ($1$) is in $y_h$, multiply the degree-$3$ polynomial trial by $x$: $y_{p_1}=Ax^4+Bx^3+Cx^2+Dx$.
+> Differentiating gives $y_{p_1}'=4Ax^3+3Bx^2+2Cx+D$ and $y_{p_1}''=12Ax^2+6Bx+2C$, so
+> $$y_{p_1}''+2y_{p_1}'=8Ax^3+(12A+6B)x^2+(6B+4C)x+(2C+2D)=2x^3+1.$$
+> Solve the resulting triangular system from highest power down:
+> - $x^3$: $8A=2\implies A=\tfrac14$.
+> - $x^2$: $12(\tfrac14)+6B=0\implies 3+6B=0\implies B=-\tfrac12$.
+> - $x^1$: $6(-\tfrac12)+4C=0\implies -3+4C=0\implies C=\tfrac34$.
+> - $x^0$: $2(\tfrac34)+2D=1\implies \tfrac32+2D=1\implies 2D=-\tfrac12\implies D=-\tfrac14$.
+> Thus $y_{p_1}=\tfrac14x^4-\tfrac12x^3+\tfrac34x^2-\tfrac14x$.
+> *(For the complete particular solution $y_p=y_{p_1}+y_{p_2}$, the $\cos4x$ term uses $y_{p_2}=E\cos4x+F\sin4x$: $y_{p_2}''+2y_{p_2}'=(-16E+8F)\cos4x+(-8E-16F)\sin4x=\cos4x$, so $E=-2F$ and $40F=1\implies F=\tfrac{1}{40},\ E=-\tfrac{1}{20}$, giving $y_{p_2}=-\tfrac{1}{20}\cos4x+\tfrac{1}{40}\sin4x$.)*
 > - A: $2C$ is lost from the constant equation: $2D=1$. Then the constant term is $\tfrac52$.
 > - B: The $+1$ on the right is forgotten: $2C+2D=0$. Then the constant term is $0$.
 > - C: Sign slip in the $x^2$ equation: $B=+\tfrac12$. Then $y''+2y'$ has a term $6x^2$.

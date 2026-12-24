@@ -55,8 +55,13 @@ Use the definition and two integrations by parts (the same integral comes back, 
 - D) $\dfrac{s}{s^2+2}$ for $s>0$
 
 > [!success]- Answer
-> **B.** With $I=\int_0^\infty e^{-st}\cos2t\,dt$, two integrations by parts give $I=\dfrac1s-\dfrac{4}{s^2}I$ for $s>0$.
-> So $\dfrac{s^2+4}{s^2}I=\dfrac1s$ and $I=\dfrac{s}{s^2+4}$.
+> **B.** Let $I=\int_0^\infty e^{-st}\cos2t\,dt$ for $s>0$.
+> - **First integration by parts** ($u=\cos2t,\ dv=e^{-st}\,dt\implies du=-2\sin2t\,dt,\ v=-\dfrac{e^{-st}}{s}$):
+>   $$I=\left[-\frac{e^{-st}\cos2t}{s}\right]_0^\infty-\frac2s\int_0^\infty e^{-st}\sin2t\,dt=\frac1s-\frac2s\int_0^\infty e^{-st}\sin2t\,dt$$
+>   (the upper limit vanishes for $s>0$ because $\lvert\cos2t\rvert\le1$ and $e^{-st}\to0$).
+> - **Second integration by parts** on $J=\int_0^\infty e^{-st}\sin2t\,dt$ ($u=\sin2t,\ dv=e^{-st}\,dt\implies du=2\cos2t\,dt,\ v=-\dfrac{e^{-st}}{s}$):
+>   $$J=\left[-\frac{e^{-st}\sin2t}{s}\right]_0^\infty+\frac2s\int_0^\infty e^{-st}\cos2t\,dt=0+\frac2s I.$$
+> - **Solve for $I$:** Substitute $J=\dfrac2sI$ back to get $I=\dfrac1s-\dfrac{4}{s^2}I\implies \dfrac{s^2+4}{s^2}I=\dfrac1s\implies I=\dfrac{s}{s^2+4}$ for $s>0$.
 > - A: This is $\mathcal L[\sin2t]$. For the cosine the numerator is $s$.
 > - C: Sign slip when moving $-\dfrac{4}{s^2}I$ to the left: $\dfrac{s^2-4}{s^2}I=\dfrac1s$.
 > - D: The factor $2$ from $\dfrac{d}{dt}\sin2t=2\cos2t$ is lost in the second integration by parts. Then $I=\dfrac1s-\dfrac{2}{s^2}I$.
@@ -238,8 +243,15 @@ Solve $y''+3y'+2y=4t$, $y(0)=1$, $y'(0)=-1$ with the Laplace transform. Use $\ma
 - D) $y=-3+2t+7e^{-t}-3e^{-2t}$
 
 > [!success]- Answer
-> **C.** $(s^2Y-s+1)+3(sY-1)+2Y=\dfrac{4}{s^2}$, so $(s+1)(s+2)Y=s+2+\dfrac{4}{s^2}$.
-> $Y=\dfrac{1}{s+1}+\dfrac{4}{s^2(s+1)(s+2)}=-\dfrac3s+\dfrac{2}{s^2}+\dfrac{5}{s+1}-\dfrac{1}{s+2}$.
+> **C.** Transform using $y(0)=1,\ y'(0)=-1$ and $\mathcal L[4t]=\dfrac{4}{s^2}$:
+> $$(s^2Y-s\cdot1-(-1))+3(sY-1)+2Y=\frac{4}{s^2}\implies (s^2+3s+2)Y=s+2+\frac{4}{s^2}.$$
+> Divide by $(s+1)(s+2)$: $Y=\dfrac{s+2}{(s+1)(s+2)}+\dfrac{4}{s^2(s+1)(s+2)}=\dfrac{1}{s+1}+\dfrac{4}{s^2(s+1)(s+2)}$.
+> Decompose $\dfrac{4}{s^2(s+1)(s+2)}=\dfrac{A}{s}+\dfrac{B}{s^2}+\dfrac{C}{s+1}+\dfrac{D}{s+2}$, so $4=As(s+1)(s+2)+B(s+1)(s+2)+Cs^2(s+2)+Ds^2(s+1)$:
+> - $s=0$: $4=2B\implies B=2$;
+> - $s=-1$: $4=C(1)(1)\implies C=4$;
+> - $s=-2$: $4=D(4)(-1)\implies D=-1$;
+> - $s^3$ coefficient: $0=A+C+D=A+4-1\implies A=-3$.
+> Adding the initial-condition term $\dfrac{1}{s+1}$ gives $Y=-\dfrac3s+\dfrac{2}{s^2}+\dfrac{5}{s+1}-\dfrac{1}{s+2}$, so $y(t)=-3+2t+5e^{-t}-e^{-2t}$.
 > Check: $y(0)=-3+5-1=1$, $y'(0)=2-5+2=-1$.
 > - A: Both initial values forgotten: $Y=\dfrac{4}{s^2(s+1)(s+2)}$. Then $y(0)=0$.
 > - B: The term $-3y(0)$ from $3(sY-y(0))$ was dropped. Then $y(0)=1$ but $y'(0)=-4$.
@@ -255,8 +267,15 @@ Solve $y''+2y'+y=4e^{t}$, $y(0)=1$, $y'(0)=0$ with the Laplace transform. Use $\
 - D) $y=e^{t}-te^{-t}$
 
 > [!success]- Answer
-> **D.** $(s^2Y-s)+2(sY-1)+Y=\dfrac{4}{s-1}$, so $(s+1)^2Y=s+2+\dfrac{4}{s-1}=\dfrac{s^2+s+2}{s-1}$.
-> Partial fractions: $Y=\dfrac{1}{s-1}+\dfrac{0}{s+1}-\dfrac{1}{(s+1)^2}$, so $y=e^t-te^{-t}$.
+> **D.** Transform using $y(0)=1,\ y'(0)=0$ and $\mathcal L[4e^t]=\dfrac{4}{s-1}$:
+> $$(s^2Y-s)+2(sY-1)+Y=\frac{4}{s-1}\implies (s+1)^2Y=s+2+\frac{4}{s-1}=\frac{(s+2)(s-1)+4}{s-1}=\frac{s^2+s+2}{s-1}.$$
+> Divide by $(s+1)^2$ and set up partial fractions:
+> $$Y=\frac{s^2+s+2}{(s-1)(s+1)^2}=\frac{A}{s-1}+\frac{B}{s+1}+\frac{C}{(s+1)^2}\implies s^2+s+2=A(s+1)^2+B(s-1)(s+1)+C(s-1).$$
+> Solve for $A,B,C$:
+> - $s=1$: $1+1+2=4A\implies A=1$;
+> - $s=-1$: $1-1+2=-2C\implies C=-1$;
+> - $s^2$ coefficient: $1=A+B=1+B\implies B=0$.
+> Thus $Y=\dfrac{1}{s-1}-\dfrac{1}{(s+1)^2}$, and inverting via $\mathcal L[te^{-t}]=\dfrac{1}{(s+1)^2}$ yields $y(t)=e^t-te^{-t}$.
 > Check: $y(0)=1$, $y'(0)=1-1=0$.
 > - A: Both initial values forgotten: $Y=\dfrac{4}{(s-1)(s+1)^2}$. Then $y(0)=0$.
 > - B: The term $-2y(0)$ from $2(sY-y(0))$ was dropped. Then $y'(0)=-2$.
@@ -422,9 +441,15 @@ Solve $y''+9y=f(t)$, $y(0)=0$, $y'(0)=3$, with $f(t)=18$ for $2\le t<5$ and $0$ 
 - D) $2-2\cos3t$
 
 > [!success]- Answer
-> **A.** $f=18[H(t-2)-H(t-5)]$. Transform: $(s^2+9)Y-3=\dfrac{18(e^{-2s}-e^{-5s})}{s}$.
-> $Y=\dfrac{3}{s^2+9}+(e^{-2s}-e^{-5s})\left(\dfrac2s-\dfrac{2s}{s^2+9}\right)$.
-> So $y=\sin3t+H(t-2)\big(2-2\cos(3t-6)\big)-H(t-5)\big(2-2\cos(3t-15)\big)$. On $[2,5)$ only the first step is on.
+> **A.** Write the rectangular pulse with Heaviside steps: $f(t)=18\bigl[H(t-2)-H(t-5)\bigr]$, so $\mathcal L[f]=\dfrac{18(e^{-2s}-e^{-5s})}{s}$.
+> Transform the IVP ($y(0)=0,\ y'(0)=3$):
+> $$(s^2Y-s\cdot0-3)+9Y=\frac{18(e^{-2s}-e^{-5s})}{s}\implies (s^2+9)Y=3+\frac{18(e^{-2s}-e^{-5s})}{s}.$$
+> Divide by $s^2+9$ and substitute the given partial fractions $\dfrac{18}{s(s^2+9)}=\dfrac2s-\dfrac{2s}{s^2+9}$:
+> $$Y=\frac{3}{s^2+9}+(e^{-2s}-e^{-5s})\left(\frac2s-\frac{2s}{s^2+9}\right).$$
+> Invert each piece: $\mathcal L^{-1}\!\left[\dfrac{3}{s^2+9}\right]=\sin3t$, and $g(t)=\mathcal L^{-1}\!\left[\dfrac2s-\dfrac{2s}{s^2+9}\right]=2-2\cos3t$.
+> By the second shifting theorem ($\mathcal L^{-1}[e^{-as}G(s)]=H(t-a)g(t-a)$):
+> $$y(t)=\sin3t+H(t-2)\big(2-2\cos(3(t-2))\big)-H(t-5)\big(2-2\cos(3(t-5))\big).$$
+> On $2\le t<5$, $H(t-2)=1$ and $H(t-5)=0$, leaving $y(t)=\sin3t+2-2\cos(3t-6)$.
 > - B: The initial value $y'(0)=3$ was forgotten, so the term $\sin3t$ is missing.
 > - C: The shifted part written as $H(t-2)g(t)$ instead of $H(t-2)g(t-2)$. Then $y$ jumps at $t=2$.
 > - D: Two slips: the missing $\sin3t$ of B and the unshifted cosine of C.
@@ -473,8 +498,15 @@ Use the convolution theorem $\mathcal L^{-1}[F(s)G(s)]=(f*g)(t)$ with $F=\dfrac{
 - D) $\tfrac12\left(\sin t-\cos t+e^{-t}\right)$
 
 > [!success]- Answer
-> **B.** $(f*g)(t)=e^{-t}\int_0^te^{\tau}\cos\tau\,d\tau=e^{-t}\cdot\tfrac12\left(e^t(\cos t+\sin t)-1\right)$.
-> Partial-fraction check: $A=-\tfrac12$, $B=C=\tfrac12$ in $\dfrac{A}{s+1}+\dfrac{Bs+C}{s^2+1}$.
+> **B.** Invert each factor: $f(t)=\mathcal L^{-1}\!\left[\dfrac{1}{s+1}\right]=e^{-t}$ and $g(t)=\mathcal L^{-1}\!\left[\dfrac{s}{s^2+1}\right]=\cos t$.
+> By the convolution theorem,
+> $$(f*g)(t)=\int_0^t e^{-(t-\tau)}\cos\tau\,d\tau=e^{-t}\int_0^t e^{\tau}\cos\tau\,d\tau.$$
+> Evaluate $I=\int_0^t e^{\tau}\cos\tau\,d\tau$ via two integrations by parts:
+> - First ($u=\cos\tau,\ dv=e^{\tau}\,d\tau$): $I=\big[e^{\tau}\cos\tau\big]_0^t+\int_0^t e^{\tau}\sin\tau\,d\tau=e^t\cos t-1+\int_0^t e^{\tau}\sin\tau\,d\tau$.
+> - Second ($u=\sin\tau,\ dv=e^{\tau}\,d\tau$): $\int_0^t e^{\tau}\sin\tau\,d\tau=\big[e^{\tau}\sin\tau\big]_0^t-\int_0^t e^{\tau}\cos\tau\,d\tau=e^t\sin t-I$.
+> - Combine: $2I=e^t(\cos t+\sin t)-1\implies I=\tfrac12\big(e^t(\cos t+\sin t)-1\big)$.
+> Multiplying by $e^{-t}$ yields $(f*g)(t)=\tfrac12\left(\cos t+\sin t-e^{-t}\right)$.
+> Partial-fraction check: $\dfrac{s}{(s+1)(s^2+1)}=\dfrac{A}{s+1}+\dfrac{Bs+C}{s^2+1}\implies s=A(s^2+1)+(Bs+C)(s+1)$, giving $s=-1\Rightarrow A=-\tfrac12$, $s^2$-coeff $\Rightarrow B=\tfrac12$, constant $\Rightarrow C=\tfrac12$.
 > - A: Convolution taken as the product $f(t)g(t)$. Its transform is $\dfrac{s+1}{(s+1)^2+1}$.
 > - C: Sign slip at $s=-1$: $2A=-1$ solved as $A=\tfrac12$, so $B=C=-\tfrac12$. This is the negative of the answer.
 > - D: $G=\dfrac{s}{s^2+1}$ inverted as $\sin t$ instead of $\cos t$. This is $e^{-t}*\sin t$.
@@ -572,8 +604,15 @@ Solve $x'=x+2y$, $y'=2x+y$, $x(0)=2$, $y(0)=0$ with the Laplace transform.
 - D) $x=-e^{3t}-e^{-t}$, $y=-e^{3t}+e^{-t}$
 
 > [!success]- Answer
-> **C.** $(s-1)X-2Y=2$ and $-2X+(s-1)Y=0$. So $Y=\dfrac{4}{(s-3)(s+1)}$, $X=\dfrac{2(s-1)}{(s-3)(s+1)}$.
-> $Y=\dfrac{1}{s-3}-\dfrac{1}{s+1}$ and $X=\dfrac{1}{s-3}+\dfrac{1}{s+1}$.
+> **C.** Transform both equations using $x(0)=2,\ y(0)=0$:
+> $$sX-2=X+2Y,\qquad sY-0=2X+Y\implies (s-1)X-2Y=2,\qquad -2X+(s-1)Y=0.$$
+> From the second equation, $X=\dfrac{s-1}{2}Y$. Substitute into the first:
+> $$\frac{(s-1)^2}{2}Y-2Y=2\implies \bigl((s-1)^2-4\bigr)Y=4\implies (s-3)(s+1)Y=4.$$
+> Hence $Y=\dfrac{4}{(s-3)(s+1)}$ and $X=\dfrac{s-1}{2}Y=\dfrac{2(s-1)}{(s-3)(s+1)}$.
+> Partial fractions via cover-up:
+> - For $Y=\dfrac{A}{s-3}+\dfrac{B}{s+1}$: $s=3\implies A=\dfrac44=1$, $s=-1\implies B=\dfrac{4}{-4}=-1$, so $Y=\dfrac{1}{s-3}-\dfrac{1}{s+1}$.
+> - For $X=\dfrac{C}{s-3}+\dfrac{D}{s+1}$: $s=3\implies C=\dfrac{2(2)}{4}=1$, $s=-1\implies D=\dfrac{2(-2)}{-4}=1$, so $X=\dfrac{1}{s-3}+\dfrac{1}{s+1}$.
+> Inverting term by term gives $x(t)=e^{3t}+e^{-t}$ and $y(t)=e^{3t}-e^{-t}$ (check: $x(0)=2,\ y(0)=0$).
 > - A: The initial values swapped: $x(0)=0$, $y(0)=2$ used. Then $x(0)=0$ here.
 > - B: $\dfrac{1}{s-a}$ inverted as $e^{-at}$. Then $x'=-3e^{-3t}+e^t\neq x+2y$.
 > - D: Sign slip: $sX+2$ instead of $sX-2$. Then $x(0)=-2$.

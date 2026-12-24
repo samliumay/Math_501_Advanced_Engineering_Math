@@ -337,10 +337,19 @@ Solve $x_1'=2x_1+x_2+2t$, $x_2'=x_1+2x_2$, $x_1(0)=0$, $x_2(0)=0$ by variation o
 - D) $x_1=\tfrac29e^{3t}+2e^{t}-\tfrac83t-\tfrac{20}{9}$, $x_2=\tfrac29e^{3t}-2e^{t}+\tfrac43t+\tfrac{16}{9}$
 
 > [!success]- Answer
-> **C.** $\Phi=\begin{pmatrix}e^{3t}&e^{t}\\e^{3t}&-e^{t}\end{pmatrix}$, $\det\Phi=-2e^{4t}$, $\Phi^{-1}=\begin{pmatrix}\tfrac12e^{-3t}&\tfrac12e^{-3t}\\\tfrac12e^{-t}&-\tfrac12e^{-t}\end{pmatrix}$.
-> $\Phi^{-1}F=(te^{-3t},\,te^{-t})^{\mathsf T}$. By parts: $\int te^{-3t}dt=-\tfrac13te^{-3t}-\tfrac19e^{-3t}$, $\int te^{-t}dt=-te^{-t}-e^{-t}$.
-> Multiply by $\Phi$: $X_p=\bigl(-\tfrac43t-\tfrac{10}{9},\ \tfrac23t+\tfrac89\bigr)^{\mathsf T}$.
-> At $t=0$: $c_1+c_2=\tfrac{10}{9}$, $c_1-c_2=-\tfrac89$, so $c_1=\tfrac19$, $c_2=1$. Then $x_1=\tfrac19e^{3t}+e^{t}-\tfrac43t-\tfrac{10}{9}$, $x_2=\tfrac19e^{3t}-e^{t}+\tfrac23t+\tfrac89$.
+> **C.** Build $\Phi(t)$ from the given eigenpairs and invert it:
+> $$\Phi(t)=\begin{pmatrix}e^{3t}&e^{t}\\e^{3t}&-e^{t}\end{pmatrix},\quad \det\Phi(t)=-e^{4t}-e^{4t}=-2e^{4t},\quad \Phi^{-1}(t)=\frac{1}{-2e^{4t}}\begin{pmatrix}-e^{t}&-e^{t}\\-e^{3t}&e^{3t}\end{pmatrix}=\frac12\begin{pmatrix}e^{-3t}&e^{-3t}\\e^{-t}&-e^{-t}\end{pmatrix}.$$
+> Multiply by $F(t)=(2t,\,0)^{\mathsf T}$: $\Phi^{-1}(t)F(t)=\tfrac12\begin{pmatrix}2te^{-3t}\\2te^{-t}\end{pmatrix}=\begin{pmatrix}te^{-3t}\\te^{-t}\end{pmatrix}$.
+> Integrate componentwise by parts ($d_1=d_2=0$):
+> - $u_1(t)=\int te^{-3t}\,dt=-\tfrac13te^{-3t}+\tfrac13\int e^{-3t}\,dt=-\left(\tfrac13t+\tfrac19\right)e^{-3t}$;
+> - $u_2(t)=\int te^{-t}\,dt=-te^{-t}+\int e^{-t}\,dt=-(t+1)e^{-t}$.
+> Multiply $X_p(t)=\Phi(t)U(t)$:
+> - $x_{p1}=e^{3t}\bigl(-(\tfrac13t+\tfrac19)e^{-3t}\bigr)+e^t\bigl(-(t+1)e^{-t}\bigr)=-\tfrac13t-\tfrac19-t-1=-\tfrac43t-\tfrac{10}{9}$;
+> - $x_{p2}=e^{3t}\bigl(-(\tfrac13t+\tfrac19)e^{-3t}\bigr)-e^t\bigl(-(t+1)e^{-t}\bigr)=-\tfrac13t-\tfrac19+t+1=\tfrac23t+\tfrac89$.
+> Impose $X(0)=\mathbf 0$ on $X(t)=c_1(1,1)^{\mathsf T}e^{3t}+c_2(1,-1)^{\mathsf T}e^{t}+X_p(t)$:
+> $$c_1+c_2-\frac{10}{9}=0\implies c_1+c_2=\frac{10}{9},\qquad c_1-c_2+\frac89=0\implies c_1-c_2=-\frac89.$$
+> Adding gives $2c_1=\tfrac29\implies c_1=\tfrac19$; subtracting gives $2c_2=\tfrac{18}{9}=2\implies c_2=1$.
+> Therefore $x_1=\tfrac19e^{3t}+e^{t}-\tfrac43t-\tfrac{10}{9}$ and $x_2=\tfrac19e^{3t}-e^{t}+\tfrac23t+\tfrac89$.
 > - A: $F$ is written as $(0,2t)^{\mathsf T}$, so the forcing sits in the wrong equation. This solves $x_2'=x_1+2x_2+2t$, not our system.
 > - B: Sign slip in the parts formula: $\int te^{-3t}dt=-\tfrac13te^{-3t}+\tfrac19e^{-3t}$ and $\int te^{-t}dt=-te^{-t}+e^{-t}$.
 > - D: The factor $\tfrac12$ of $\Phi^{-1}$ is forgotten. Everything doubles, which is the solution for the forcing $4t$.
