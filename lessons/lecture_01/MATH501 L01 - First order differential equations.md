@@ -367,7 +367,7 @@ full_notes: lecture_notes/lecture_01/MATH501_Lecture_01_First_Order_ODEs.pdf
 ### Slide 14 · Finishing $y'=\sin(2x+2y+1)$ and exact equations test
 ![[math501_lecture_01_math501_chapter_1_p014.jpg]]
 - **Top of slide 14 (skipped integral trick):** To integrate $\dfrac{1}{\sin u+1}$, multiply top and bottom by the conjugate $(\sin u-1)$: $\dfrac{\sin u-1}{\sin^2u-1}=\dfrac{\sin u-1}{-\cos^2u}=\sec^2u-\sec u\tan u$, which integrates cleanly to $\tan u-\sec u$. Excluded zeros $\sin u=-1$ give lost lines $y=-x-\tfrac12-\tfrac\pi4+k\pi$.
-- **Exactness (§1.5):** $M\,dx+N\,dy=0$ is exact iff it is the total differential $du = u_x\,dx + u_y\,dy = 0$ of some potential $u(x,y)$. By Clairaut's theorem ($u_{xy}=u_{yx}$), on a simply connected region this happens iff $\dfrac{\partial M}{\partial y}=\dfrac{\partial N}{\partial x}$.
+- **Exactness (§1.6):** $M\,dx+N\,dy=0$ is exact iff it is the total differential $du = u_x\,dx + u_y\,dy = 0$ of some potential $u(x,y)$. By Clairaut's theorem ($u_{xy}=u_{yx}$), on a simply connected region this happens iff $\dfrac{\partial M}{\partial y}=\dfrac{\partial N}{\partial x}$.
 - **When $M_y\neq N_x$ (beyond slides):** If $\dfrac{M_y-N_x}{N}=h(x)$ depends on $x$ alone, $\mu(x)=e^{\int h(x)\,dx}$ makes the ODE exact; symmetrically, if $\dfrac{N_x-M_y}{M}=k(y)$, then $\mu(y)=e^{\int k(y)\,dy}$ works.
 
 > [!warning] Watch out
@@ -407,7 +407,7 @@ full_notes: lecture_notes/lecture_01/MATH501_Lecture_01_First_Order_ODEs.pdf
 ![[math501_lecture_01_math501_chapter_1_p016.jpg]]
 - **Domain matters for exactness:** The test $M_y = N_x$ guarantees a single-valued potential $u(x,y)$ on any **simply connected** domain (no holes) where $M,N$ are continuously differentiable—for instance, restricting to $y>0$ when $\ln y$ appears so $(x_0,y_0)$ sits inside a clean open half-plane.
 - **IVP shortcut:** Once you construct $u(x,y)=c$, plug in $(x_0,y_0)$ directly to evaluate $c = u(x_0,y_0)$ without needing to solve explicitly for $y$ first.
-- The bottom of slide 16 gives three §1.5 exactness exercises (a–c)—note how part (a) fails the exactness test while (b) and (c) succeed.
+- The bottom of slide 16 gives three §1.6 exactness exercises (a–c)—note how part (a) fails the exactness test while (b) and (c) succeed.
 
 > [!question]- Exercise (slide 16): (a) Determine whether $x^2 y^3 + x(1 + y^2)y' = 0$ is exact; if exact, find the general solution.
 > 1. Write in differential form $M\,dx + N\,dy = 0$ with $M(x,y) = x^2 y^3$ and $N(x,y) = x(1 + y^2) = x + xy^2$.
@@ -472,7 +472,7 @@ full_notes: lecture_notes/lecture_01/MATH501_Lecture_01_First_Order_ODEs.pdf
 ![[math501_lecture_01_math501_chapter_1_p018.jpg]]
 - **Negative exponents ($\alpha < 0$):** When $\alpha < 0$, $y^\alpha$ puts $y$ in the denominator, so $y \equiv 0$ is **not** a solution (division by zero) and multiplying by $y^{-\alpha}$ loses nothing.
 - **Branch selection in IVPs:** If $1-\alpha$ is an even integer (e.g. $v=y^2$ when $\alpha=-1$), inverting gives $y=\pm\sqrt{v}$; always choose the sign that matches $y(x_0)$, and ensure $v(x)>0$ on the interval around $x_0$.
-- **Fractional powers ($\alpha = 1/2$):** In the §1.6 exercise below, $v=\sqrt{y}$ is inherently non-negative, so $y=v^2$ holds only on the interval where $v(x)\ge 0$.
+- **Fractional powers ($\alpha = 1/2$):** In the §1.7 exercise below, $v=\sqrt{y}$ is inherently non-negative, so $y=v^2$ holds only on the interval where $v(x)\ge 0$.
 
 > [!question]- Exercise (slide 18): Solve the differential equation $y' + 4xy = 2e^{-x^2}\sqrt{y}$.
 > 1. Recognize a Bernoulli equation with $p(x)=4x$, $q(x)=2e^{-x^2}$, and $\alpha=\tfrac12 > 0$ (domain $y \ge 0$). Note first that $y \equiv 0$ is a constant solution.
@@ -522,7 +522,7 @@ full_notes: lecture_notes/lecture_01/MATH501_Lecture_01_First_Order_ODEs.pdf
 ![[math501_lecture_01_math501_chapter_1_p020.jpg]]
 - **Simplify complex fractions before finishing:** Clearing fractions in $y = 1 + \dfrac{1}{-\tfrac13 + c/x^3} = 1 + \dfrac{3x^3}{3c - x^3}$ exposes exact vertical asymptotes (here $x = (3c)^{1/3}$) so you can read off the maximal existence interval for any IVP at a glance.
 - **Singular IVP values:** If an initial condition $(x_0, y_0)$ lies on the known solution ($y_0 = \phi(x_0)$), plugging it into $y = \phi + 1/u$ gives $1/u(x_0) = 0$ (no finite constant $c$), signaling that the IVP solution is simply $y = \phi(x)$.
-- The bottom of slide 20 has the §1.7 Riccati exercise with $\phi(x) = x$, solved in full below.
+- The bottom of slide 20 has the §1.8 Riccati exercise with $\phi(x) = x$, solved in full below.
 
 > [!question]- Exercise (slide 20): Find the general solution of $y' - 2(x-1)y = -y^2 - x^2 + 2x + 1$ given that $\phi(x) = x$ is a solution.
 > 1. Verify $\phi(x) = x$:

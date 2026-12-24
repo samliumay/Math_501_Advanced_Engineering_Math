@@ -105,6 +105,13 @@ The slide numbers below are the pages of the Chapter 6 PDF (page 1 is printed pa
 - **Determinant test (beyond the slides):** for exactly $n$ vectors in $\mathbb R^n$, place them as columns of $V$: linearly independent $\iff\det V\neq 0$.
 - When checking two vectors by ratios, verify *all* coordinates (matching the first two entries does not imply proportionality).
 
+> [!question]- Exercise (slide 7): Determine whether the vectors $(4, 0, 1, -2)^T$, $(-3, 4, 0, 3)^T$, and $(-5, 12, 1, 7)^T$ are linearly dependent or linearly independent.
+> 1. Set $\alpha_1\vec v_1 + \alpha_2\vec v_2 + \alpha_3\vec v_3 = \vec 0$, yielding the four scalar equations:
+>    $$4\alpha_1 - 3\alpha_2 - 5\alpha_3 = 0,\quad 4\alpha_2 + 12\alpha_3 = 0,\quad \alpha_1 + \alpha_3 = 0,\quad -2\alpha_1 + 3\alpha_2 + 7\alpha_3 = 0.$$
+> 2. From equation 3, $\alpha_1 = -\alpha_3$; from equation 2, $\alpha_2 = -3\alpha_3$.
+> 3. Substitute into equations 1 and 4: $4(-\alpha_3) - 3(-3\alpha_3) - 5\alpha_3 = 0$ and $-2(-\alpha_3) + 3(-3\alpha_3) + 7\alpha_3 = 0$ (both hold identically for any $\alpha_3 \in \mathbb R$).
+> 4. Choosing $\alpha_3 = -1$ gives $\alpha_1 = 1,\ \alpha_2 = 3 \implies \vec v_1 + 3\vec v_2 - \vec v_3 = \vec 0$ ($\vec v_3 = \vec v_1 + 3\vec v_2$). Because a nontrivial linear combination vanishes, the three vectors are **linearly dependent**.
+
 > [!question]- Check (slide 7): Find all $k$ making $\vec v_1=(1,0,2)$, $\vec v_2=(2,1,0)$, $\vec v_3=(0,1,k)$ linearly dependent, and write $\vec v_3$ in terms of $\vec v_1,\vec v_2$ for that $k$.
 > - Stack the vectors as columns of $V=\begin{pmatrix}1&2&0\\0&1&1\\2&0&k\end{pmatrix}$; they are linearly dependent iff $\det V=0$.
 > - Expanding along row $1$: $\det V=1\begin{vmatrix}1&1\\0&k\end{vmatrix}-2\begin{vmatrix}0&1\\2&k\end{vmatrix}+0=k-2(-2)=k+4=0\implies k=-4$.
