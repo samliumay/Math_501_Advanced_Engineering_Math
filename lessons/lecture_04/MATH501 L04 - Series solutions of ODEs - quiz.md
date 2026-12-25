@@ -2,7 +2,7 @@
 course: MATH 501 Advanced Engineering Mathematics
 lesson: MATH501 L04 - Series solutions of ODEs
 type: quiz
-questions: 19
+questions: 20
 ---
 
 # MATH501 L04 - Series solutions of ODEs - quiz
@@ -340,3 +340,57 @@ For $x^2y''+5xy'+(x+4)y=0$ the slides use $a_n^*=-\dfrac{1}{n^2}\left[a_{n-1}^*+
 > - A: The leading minus is dropped: $a_n^*=+\dfrac{1}{n^2}[\dots]$.
 > - B: $(-1)^n$ taken as $+1$, so at $n=3$ the two fractions are added instead of subtracted.
 > - C: $\dfrac{1}{n^2}$ taken as $\dfrac1n$.
+
+## 7. Active Learning Exercise (ALE 4)
+
+### Q20 (ALE 4 — Power Series About Ordinary Point x=0)
+
+Find the first three nonzero terms of each of two linearly independent power series solutions of the differential equation $y'' + (2x+1)y' + xy = 0$ about $x=0$.
+
+> [!success]- Answer
+> **Step 1 — Verify $x = 0$ is an ordinary point and substitute the series.**
+> The leading coefficient is $P(x) = 1 \neq 0$, and $Q(x) = 2x+1$, $R(x) = x$ are analytic everywhere, so $x = 0$ is an ordinary point. Seek a solution
+> $$\begin{aligned}
+> y(x) &= \sum_{n=0}^{\infty} c_n x^n, \qquad y'(x) = \sum_{n=1}^{\infty} n c_n x^{n-1}, \\
+> y''(x) &= \sum_{n=2}^{\infty} n(n-1) c_n x^{n-2}.
+> \end{aligned}$$
+> Substitute into $y'' + 2xy' + y' + xy = 0$:
+> $$\begin{aligned}
+> &\sum_{n=2}^{\infty} n(n-1)c_n x^{n-2} + \sum_{n=1}^{\infty} 2n c_n x^n \\
+> &\qquad + \sum_{n=1}^{\infty} n c_n x^{n-1} + \sum_{n=0}^{\infty} c_n x^{n+1} = 0.
+> \end{aligned}$$
+>
+> **Step 2 — Shift indices so every sum carries $x^n$.**
+> - First sum ($k = n - 2 \implies n = k + 2$, rename $k \to n$): $\sum_{n=0}^{\infty} (n+2)(n+1)c_{n+2} x^n$.
+> - Second sum (already $x^n$): $\sum_{n=1}^{\infty} 2n c_n x^n$.
+> - Third sum ($k = n - 1 \implies n = k + 1$, rename $k \to n$): $\sum_{n=0}^{\infty} (n+1)c_{n+1} x^n$.
+> - Fourth sum ($k = n + 1 \implies n = k - 1$, rename $k \to n$): $\sum_{n=1}^{\infty} c_{n-1} x^n$.
+>
+> Separate the $n = 0$ (constant) term from $n \ge 1$:
+> $$(2c_2 + c_1) + \sum_{n=1}^{\infty} \Bigl[(n+2)(n+1)c_{n+2} + (n+1)c_{n+1} + 2n c_n + c_{n-1}\Bigr] x^n = 0.$$
+>
+> **Step 3 — Recurrence relations.**
+> - For $n = 0$:
+>   $$2c_2 + c_1 = 0 \implies c_2 = -\frac{1}{2} c_1.$$
+> - For $n \ge 1$:
+>   $$c_{n+2} = -\frac{(n+1)c_{n+1} + 2n c_n + c_{n-1}}{(n+2)(n+1)}.$$
+>
+> **Step 4 — Construct two linearly independent solutions.**
+>
+> *First solution $y_1(x)$:* choose $c_0 = 1$, $c_1 = 0$.
+> - $c_2 = -\dfrac{1}{2}(0) = 0$.
+> - $n = 1$: $c_3 = -\dfrac{2c_2 + 2c_1 + c_0}{3 \cdot 2} = -\dfrac{0 + 0 + 1}{6} = -\dfrac{1}{6}$.
+> - $n = 2$: $c_4 = -\dfrac{3c_3 + 4c_2 + c_1}{4 \cdot 3} = -\dfrac{3(-1/6) + 0 + 0}{12} = \dfrac{1}{24}$.
+>
+> Thus the first three nonzero terms of $y_1$ are
+> $$y_1(x) = 1 - \frac{1}{6}x^3 + \frac{1}{24}x^4 + \cdots$$
+>
+> *Second solution $y_2(x)$:* choose $c_0 = 0$, $c_1 = 1$.
+> - $c_2 = -\dfrac{1}{2}(1) = -\dfrac{1}{2}$.
+> - $n = 1$: $c_3 = -\dfrac{2c_2 + 2c_1 + c_0}{3 \cdot 2} = -\dfrac{2(-1/2) + 2(1) + 0}{6} = -\dfrac{1}{6}$.
+> - *(Extra term check, $n = 2$)*: $c_4 = -\dfrac{3(-1/6) + 4(-1/2) + 1}{12} = -\dfrac{-3/2}{12} = \dfrac{1}{8}$.
+>
+> Thus the first three nonzero terms of $y_2$ are
+> $$y_2(x) = x - \frac{1}{2}x^2 - \frac{1}{6}x^3 + \cdots$$
+>
+> Since $y_1(0) = 1$, $y_1'(0) = 0$ and $y_2(0) = 0$, $y_2'(0) = 1$, the Wronskian satisfies $W(y_1, y_2)(0) = 1 \neq 0$, confirming linear independence.

@@ -2,7 +2,7 @@
 course: MATH 501 Advanced Engineering Mathematics
 lesson: MATH501 L03 - The Laplace transform
 type: quiz
-questions: 35
+questions: 36
 ---
 
 # MATH501 L03 - The Laplace transform - quiz
@@ -632,3 +632,64 @@ A system from the slides contains the equation $2y'-x'+3y=0$. Its solution has $
 > - A: The factor $3$ of $3y$ lost: $-4c+\tfrac13+c=0$.
 > - C: The minus sign in front of $x'$ lost: $-4c-\tfrac13+3c=0$.
 > - D: The chain-rule factor $-2$ lost in $x'$, so $x'$ has $+\tfrac16e^{-2t}$: $-4c-\tfrac16+3c=0$.
+
+## 11. Active Learning Exercise (ALE 3)
+
+### Q36 (ALE 3 — Piecewise Step Forcing IVP)
+
+Find the solution of the initial value problem $y'' + 2y' + y = f(t)$, $y(0)=0$, $y'(0)=1$ using the Laplace transform, where $f(t)=2$ if $0<t<1$ and $f(t)=1$ if $t>1$.
+
+> [!success]- Answer
+> **Step 1 — Write $f(t)$ in unit-step form.**
+> $$f(t) = 2 - u(t-1),$$
+> so
+> $$\mathcal{L}\{f(t)\} = \frac{2}{s} - \frac{e^{-s}}{s}.$$
+>
+> **Step 2 — Take the Laplace transform of the IVP.**
+> Using $y(0) = 0$ and $y'(0) = 1$:
+> $$\bigl(s^2 Y(s) - s\cdot 0 - 1\bigr) + 2\bigl(s Y(s) - 0\bigr) + Y(s) = \frac{2}{s} - \frac{e^{-s}}{s}.$$
+> Collect $Y(s)$ and move $-1$ to the right-hand side:
+> $$(s+1)^2 Y(s) = 1 + \frac{2}{s} - \frac{e^{-s}}{s}.$$
+> Dividing by $(s+1)^2$ gives
+> $$Y(s) = \frac{1}{(s+1)^2} + \frac{2}{s(s+1)^2} - \frac{e^{-s}}{s(s+1)^2}.$$
+>
+> **Step 3 — Partial fractions.**
+> Decompose $\dfrac{1}{s(s+1)^2} = \dfrac{A}{s} + \dfrac{B}{s+1} + \dfrac{C}{(s+1)^2}$:
+> $$1 = A(s+1)^2 + Bs(s+1) + Cs.$$
+> - $s = 0 \implies A = 1$.
+> - $s = -1 \implies -C = 1 \implies C = -1$.
+> - Coefficient of $s^2$: $A + B = 0 \implies B = -1$.
+>
+> Hence
+> $$\frac{1}{s(s+1)^2} = \frac{1}{s} - \frac{1}{s+1} - \frac{1}{(s+1)^2}.$$
+> Substitute this into $Y(s)$ and combine the non-delayed terms:
+> $$\begin{aligned}
+> Y(s) &= \frac{1}{(s+1)^2} + 2\left(\frac{1}{s} - \frac{1}{s+1} - \frac{1}{(s+1)^2}\right) \\
+> &\quad - e^{-s}\left(\frac{1}{s} - \frac{1}{s+1} - \frac{1}{(s+1)^2}\right) \\
+> &= \left(\frac{2}{s} - \frac{2}{s+1} - \frac{1}{(s+1)^2}\right) \\
+> &\quad - e^{-s}\left(\frac{1}{s} - \frac{1}{s+1} - \frac{1}{(s+1)^2}\right).
+> \end{aligned}$$
+>
+> **Step 4 — Invert using the first and second shifting theorems.**
+> For the non-delayed part:
+> $$\begin{aligned}
+> \mathcal{L}^{-1}\!\left\{\frac{2}{s} - \frac{2}{s+1} - \frac{1}{(s+1)^2}\right\}
+> &= 2 - 2e^{-t} - te^{-t} \\
+> &= 2 - (2+t)e^{-t}.
+> \end{aligned}$$
+> For the delayed part, first invert the unshifted bracket:
+> $$\begin{aligned}
+> g(t) &= \mathcal{L}^{-1}\!\left\{\frac{1}{s} - \frac{1}{s+1} - \frac{1}{(s+1)^2}\right\} \\
+> &= 1 - e^{-t} - te^{-t} = 1 - (1+t)e^{-t}.
+> \end{aligned}$$
+> By the second shifting theorem, $\mathcal{L}^{-1}\{e^{-s}G(s)\} = u(t-1)\,g(t-1)$ where
+> $$g(t-1) = 1 - \bigl(1 + (t-1)\bigr)e^{-(t-1)} = 1 - t e^{-(t-1)}.$$
+> Therefore, the solution is
+> $$y(t) = 2 - (2+t)e^{-t} - u(t-1)\bigl[1 - t e^{-(t-1)}\bigr].$$
+>
+> **Step 5 — Piecewise form and verification.**
+> $$y(t) = \begin{cases} 2 - (2+t)e^{-t}, & 0 \le t < 1, \\ 1 - (2+t)e^{-t} + t e^{-(t-1)}, & t \ge 1. \end{cases}$$
+> - **Initial conditions:** $y(0) = 2 - 2 = 0$; on $[0,1)$, $y'(t) = (1+t)e^{-t}$, so $y'(0) = 1$.
+> - **Continuity at $t = 1$:**
+>   - $y(1^-) = 2 - 3e^{-1}$ and $y(1^+) = 1 - 3e^{-1} + 1\cdot e^{0} = 2 - 3e^{-1}$ ($y$ is continuous).
+>   - On $t > 1$, $y'(t) = (1+t)e^{-t} + (1-t)e^{-(t-1)}$, so $y'(1^-) = 2e^{-1} = y'(1^+)$ ($y'$ is continuous, as required for a finite jump in $f(t)$).
